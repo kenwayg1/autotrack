@@ -14,6 +14,8 @@ export default function ArticleForm({ existing }) {
     category: existing?.category ?? CATEGORIES[0].slug,
     author:   existing?.author   ?? "",
     featured: existing?.featured ?? false,
+    sourceName: existing?.sourceName ?? "",
+    sourceUrl:  existing?.sourceUrl  ?? "",
   });
   const [imageFile, setImageFile]  = useState(null);
   const [imagePreview, setPreview] = useState(existing?.image ?? null);
@@ -135,6 +137,20 @@ export default function ArticleForm({ existing }) {
             onChange={(e) => set("author", e.target.value)}
             placeholder="AutoTrack Desk"
           />
+        </div>
+      </div>
+
+      {/* Source */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium mb-1" htmlFor="f-sname">Source name (optional)</label>
+          <input id="f-sname" className="field" value={form.sourceName}
+            onChange={(e) => set("sourceName", e.target.value)} placeholder="e.g. ThisDay" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1" htmlFor="f-surl">Source link (optional)</label>
+          <input id="f-surl" className="field" value={form.sourceUrl}
+            onChange={(e) => set("sourceUrl", e.target.value)} placeholder="https://..." />
         </div>
       </div>
 

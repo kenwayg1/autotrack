@@ -36,7 +36,7 @@ function uniqueSlug(base, pool) {
   return s;
 }
 
-export function createArticle({ title, excerpt, content, category, author, image, featured }) {
+export function createArticle({ title, excerpt, content, category, author, image, featured, sourceName, sourceUrl }) {
   const all  = readAll();
   const slug = uniqueSlug(slugify(title), all);
   const now  = new Date().toISOString();
@@ -46,9 +46,11 @@ export function createArticle({ title, excerpt, content, category, author, image
     slug, title: title.trim(),
     excerpt: excerpt?.trim() ?? "",
     content: content?.trim() ?? "",
-    category, author: author?.trim() || "Bennett Oghifo",
+    category, author: author?.trim() || "AutoTrack Desk",
     image: image ?? null,
     featured: Boolean(featured),
+    sourceName: sourceName?.trim() || null,
+    sourceUrl: sourceUrl?.trim() || null,
     createdAt: now, updatedAt: now,
   };
   all.push(art);

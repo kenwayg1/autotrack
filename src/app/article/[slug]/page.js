@@ -62,6 +62,20 @@ export default async function ArticlePage({ params }) {
           <div className="text-[17px] leading-relaxed space-y-5">
             {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
           </div>
+
+          {article.sourceUrl && (
+            <p className="mt-8 pt-4 border-t border-rule text-sm text-muted">
+              Source:{" "}
+              <a
+                href={article.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-red"
+              >
+                {article.sourceName || article.sourceUrl}
+              </a>
+            </p>
+          )}
         </article>
 
         {/* ── Sidebar ── */}
